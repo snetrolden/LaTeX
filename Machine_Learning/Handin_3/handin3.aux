@@ -1,0 +1,105 @@
+\relax 
+\providecommand\zref@newlabel[2]{}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ 3--5 sentences. What is the experiment? Pretrain a CNN feature extractor on $\mathcal  {D}_P$, freeze it, and train only a new linear head on $\mathcal  {D}_F$. What are you comparing (no augmentation, collage, mixup) and over which range of samples per class ($s \in \{1,2,4,8,16,32,64\}$, finetuning always on 256 per class)?}{1}{section*.1}\protected@file@percent }
+\pgfsyspdfmark {pgfid1}{20112834}{44524469}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Short answers}{1}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Where do we ensure that finetuning does not affect the feature extractor?}{1}{subsection.2.1}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Point to the exact file and line. Hint: look at which parameters the finetuning optimizer is given in \texttt  {main.py}. Explain why that is enough to keep the conv layers fixed.}{1}{section*.2}\protected@file@percent }
+\pgfsyspdfmark {pgfid2}{20112834}{36236653}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}How does the code get $s$ samples per class for the pre-training dataset?}{1}{subsection.2.2}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Walk through \texttt  {get\_subsampled\_dataset} in \texttt  {get\_data.py}: how indices are found per class, how they are drawn, and what is returned. Check whether \texttt  {np.random.choice} samples with or without replacement here, and what that means for small $s$.}{1}{section*.3}\protected@file@percent }
+\pgfsyspdfmark {pgfid3}{20112834}{30293929}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}What is the \texttt  {forward\_call} parameter responsible for in \texttt  {train()}?}{1}{subsection.2.3}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Which function is passed in during pretraining and which during finetuning? What does that decide about the path through the network (which head is used)?}{1}{section*.4}\protected@file@percent }
+\pgfsyspdfmark {pgfid4}{20112834}{25519933}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}How does \texttt  {augment()} work?}{1}{subsection.2.4}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Describe the steps: choosing a partner image for each image in the batch (never itself), applying the augmentation, and building the soft target $y = \alpha \, e_{y_i} + (1-\alpha )\, e_{y_j}$. Note which targets the loss then sees.}{1}{section*.5}\protected@file@percent }
+\pgfsyspdfmark {pgfid5}{20112834}{20798353}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}If we pre-train and finetune on the same dataset, is there any reason to finetune?}{1}{subsection.2.5}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ What does the finetuning head learn that the pretraining head did not? Consider the different number of samples (s vs.\ 256 per class), and that the generalizer head starts untrained.}{1}{section*.6}\protected@file@percent }
+\pgfsyspdfmark {pgfid6}{20112834}{14897125}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Predictions}{1}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Will collage and mixup give higher finetune accuracies? Which will be more effective?}{1}{subsection.3.1}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Your prediction and a short reason. Do not edit this after running the experiments; compare in the discussion instead.}{1}{section*.7}\protected@file@percent }
+\pgfsyspdfmark {pgfid7}{20112834}{5484435}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}How do pre-training samples per class relate to finetune accuracy? Does this change with augmentations?}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Your prediction for small $s$ and for large $s$, with and without augmentation.}{2}{section*.8}\protected@file@percent }
+\pgfsyspdfmark {pgfid8}{20112834}{45119749}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Implementation}{2}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Network}{2}{subsection.4.1}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Describe the feature extractor and the two heads. Include the shape after each layer and the formula for each kind of layer (convolution, max-pool, ReLU, linear, log-softmax). State where each formula comes from (lecture or book).}{2}{section*.9}\protected@file@percent }
+\pgfsyspdfmark {pgfid9}{20112834}{38972773}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Layers of the network.}}{2}{table.caption.10}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:network}{{1}{2}{Layers of the network}{table.caption.10}{}}
+\newlabel{tab:network@cref}{{[table][1][]1}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Augmentations}{2}{subsection.4.2}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Describe collage and mixup with a formula each, and include the augmentation figure (\cref  {fig:augmentations}). Mixup: $\tilde  {x} = \alpha x_i + (1-\alpha ) x_j$ with $\alpha \sim \mathrm  {Beta}(0.3, 0.3)$. Collage: which quadrants come from which image, and why $\alpha = 0.5$.}{2}{section*.11}\protected@file@percent }
+\pgfsyspdfmark {pgfid10}{20112834}{26856736}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Examples of the augmentations on MNIST.}}{2}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:augmentations}{{1}{2}{Examples of the augmentations on MNIST}{figure.caption.12}{}}
+\newlabel{fig:augmentations@cref}{{[figure][1][]1}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Cross-entropy loss}{2}{subsection.4.3}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Write the loss for soft targets and explain why PyTorch's built-in loss cannot be used here. Note that the network outputs $\ln p$ (log-softmax), so the loss only needs a weighted sum. You can refer back to the softmax and cross-entropy derivation from Handin 2.}{2}{section*.13}\protected@file@percent }
+\pgfsyspdfmark {pgfid11}{20112834}{12154569}
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Optional: include short code excerpts with \texttt  {\textbackslash begin\{lstlisting\}} for the parts you wrote.}{2}{section*.14}\protected@file@percent }
+\pgfsyspdfmark {pgfid12}{20112834}{9856743}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental setup}{2}{section.5}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Fill in the numbers you actually used. Mention that every point is a single run, so the results are noisy.}{2}{section*.15}\protected@file@percent }
+\pgfsyspdfmark {pgfid13}{20112834}{5569895}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Settings used for all experiments.}}{3}{table.caption.16}\protected@file@percent }
+\newlabel{tab:setup}{{2}{3}{Settings used for all experiments}{table.caption.16}{}}
+\newlabel{tab:setup@cref}{{[table][2][]2}{[1][2][]3}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Mention the training-accuracy issue in \texttt  {train\_step} (the predictions are compared with themselves) and whether you fixed it. Test accuracies are not affected.}{3}{section*.17}\protected@file@percent }
+\pgfsyspdfmark {pgfid14}{20112834}{36150241}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Results}{3}{section.6}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ One or two sentences per plot on what you see. Keep the interpretation for the discussion.}{3}{section*.18}\protected@file@percent }
+\pgfsyspdfmark {pgfid15}{20112834}{31830633}
+\newlabel{fig:mm}{{2a}{3}{Pretrain MNIST, finetune MNIST}{figure.caption.19}{}}
+\newlabel{fig:mm@cref}{{[subfigure][1][2]2a}{[1][3][]3}{}{}{}}
+\newlabel{sub@fig:mm}{{a}{3}{Pretrain MNIST, finetune MNIST}{figure.caption.19}{}}
+\newlabel{sub@fig:mm@cref}{{[subfigure][1][2]2a}{[1][3][]3}{}{}{}}
+\newlabel{fig:me}{{2b}{3}{Pretrain MNIST, finetune EMNIST}{figure.caption.19}{}}
+\newlabel{fig:me@cref}{{[subfigure][2][2]2b}{[1][3][]3}{}{}{}}
+\newlabel{sub@fig:me}{{b}{3}{Pretrain MNIST, finetune EMNIST}{figure.caption.19}{}}
+\newlabel{sub@fig:me@cref}{{[subfigure][2][2]2b}{[1][3][]3}{}{}{}}
+\newlabel{fig:em}{{2c}{3}{Pretrain EMNIST, finetune MNIST}{figure.caption.19}{}}
+\newlabel{fig:em@cref}{{[subfigure][3][2]2c}{[1][3][]3}{}{}{}}
+\newlabel{sub@fig:em}{{c}{3}{Pretrain EMNIST, finetune MNIST}{figure.caption.19}{}}
+\newlabel{sub@fig:em@cref}{{[subfigure][3][2]2c}{[1][3][]3}{}{}{}}
+\newlabel{fig:ee}{{2d}{3}{Pretrain EMNIST, finetune EMNIST}{figure.caption.19}{}}
+\newlabel{fig:ee@cref}{{[subfigure][4][2]2d}{[1][3][]3}{}{}{}}
+\newlabel{sub@fig:ee}{{d}{3}{Pretrain EMNIST, finetune EMNIST}{figure.caption.19}{}}
+\newlabel{sub@fig:ee@cref}{{[subfigure][4][2]2d}{[1][3][]3}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Finetune test accuracy against pre-training samples per class for each augmentation.}}{3}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:results}{{2}{3}{Finetune test accuracy against pre-training samples per class for each augmentation}{figure.caption.19}{}}
+\newlabel{fig:results@cref}{{[figure][2][]2}{[1][3][]3}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion}{3}{section.7}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ At least one page in total. Support each claim with a specific plot (use \texttt  {\textbackslash cref}).}{3}{section*.20}\protected@file@percent }
+\pgfsyspdfmark {pgfid16}{20112834}{7105160}
+\bibcite{lfd}{1}
+\bibcite{mixup}{2}
+\bibcite{notes}{3}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Samples per class}{4}{subsection.7.1}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ How does accuracy change as $s$ grows? Where does it level off? Is the effect different with augmentations? Possible link: with very few samples the feature extractor overfits, and augmentation works as regularization (Learning from Data, Ch.~4).}{4}{section*.21}\protected@file@percent }
+\pgfsyspdfmark {pgfid17}{20112834}{45327285}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Collage versus mixup}{4}{subsection.7.2}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Which augmentation is better, and does it depend on $s$ or on the dataset pair? Why? Think about how realistic each augmented image is, the label noise it adds, and the trade-off: augmented data is not drawn from the true distribution (sampling bias, Ch.~5), but it can reduce variance.}{4}{section*.22}\protected@file@percent }
+\pgfsyspdfmark {pgfid18}{20112834}{39679457}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Same dataset versus different datasets}{4}{subsection.7.3}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Compare \cref  {fig:mm,fig:ee} with \cref  {fig:me,fig:em}. Do digit features transfer to letters, and the other way around? Is one direction better? Why might EMNIST features (27 classes, more shapes) transfer better or worse?}{4}{section*.23}\protected@file@percent }
+\pgfsyspdfmark {pgfid19}{20112834}{34031629}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Comparison with our predictions}{4}{subsection.7.4}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Go through each prediction: what held, what did not, and what surprised you.}{4}{section*.24}\protected@file@percent }
+\pgfsyspdfmark {pgfid20}{20112834}{29732769}
+\@writefile{toc}{\contentsline {section}{\numberline {8}AI usage}{4}{section.8}\protected@file@percent }
+\@writefile{tdo}{\contentsline {todo}{\fcolorbox {black}{orange}{\textcolor {orange}{o}}\ Describe what AI was used for (understanding, debugging, writing) and what you wrote yourselves.}{4}{section*.25}\protected@file@percent }
+\pgfsyspdfmark {pgfid21}{20112834}{25511441}
+\newlabel{LastPage}{{8}{4}{AI usage}{page.4}{}}
+\gdef\lastpage@lastpage{4}
+\gdef\lastpage@lastpageHy{4}
+\gdef \@abspage@last{5}

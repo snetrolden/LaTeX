@@ -1,0 +1,246 @@
+%%%%%     PACKS     %%%%%
+\documentclass[12pt]{article}
+\usepackage[margin=1in,headsep=.60in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[table, dvipsnames]{xcolor}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{mdframed} %For box around text
+\usepackage{hyperref} %For hyperlinks in the PDF
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+}
+\urlstyle{same}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{pgfplots}
+\graphicspath{{Images/}}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage{cleveref}
+\usepackage[labelformat=simple]{subcaption}
+\usepackage{grffile}
+\usepackage{gensymb}
+\usepackage{float}
+\usepackage[shortlabels]{enumitem}
+\usepackage{enumitem}
+\setlistdepth{9}
+\usepackage{biblatex} %Imports biblatex package
+\addbibresource{references.bib}
+\usepackage{outlines}
+\usepackage{minted}
+\usepackage{pdflscape}
+\usepackage{everypage}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{afterpage}
+\usepackage[labelfont=bf, font=small]{caption}
+\usepackage{upgreek}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{listings}
+
+% style sheet for code
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\usepackage{lastpage}
+%%%%%     COMMANDS     %%%%%
+%%%% Blue box for subsection text (not figures) %%%%
+\newenvironment{bluebox}
+  {\begin{mdframed}[backgroundcolor=blue!5,linecolor=blue!40,roundcorner=8pt]}
+  {\end{mdframed}}
+
+%%%% Simple neutral box for figures %%%%
+\newenvironment{figbox}
+  {\begin{mdframed}[roundcorner=8pt,shadow=true,shadowsize=4pt,shadowcolor=black!40]}
+  {\end{mdframed}}
+
+\begin{document}
+
+\begin{titlepage}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+\center
+
+\textsc{\LARGE Aarhus University}\\[1.5cm]
+\textsc{\Large Department Of Mathematics}\\[0.5cm]
+\textsc{\large Introduction to Algebra 2}\\[0.5cm]
+    
+
+\HRule\\[0.4cm]
+    \center 
+    {\huge\bfseries  Handin 3}\\[0.4cm] % Title of your document
+\HRule\\[1.5cm]
+
+\begin{minipage}{0.4\textwidth}
+        \begin{flushleft}
+            \large
+            \textit{Author}\\   
+            Søren M. \textsc{Damsgaard}\\
+                 % Your name
+        \end{flushleft}
+    \end{minipage}
+~
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushright}
+            \large
+            \textit{Student number}\\
+            \textbf{202309814}\\
+                 % Studienummer\
+            
+        \end{flushright}
+    \end{minipage}
+
+\vfill\vfill\vfill % Position the date 3/4 down the remaining page
+    
+    {\large\today}
+
+\vfill\vfill
+    \includegraphics[width=0.2\textwidth]{Aarhus_University_seal.png}\\[1cm] % Include a department/university logo - this will require the graphicx package
+    
+
+\vfill
+\end{titlepage}
+%%%%%      CHAPTERS      %%%%%
+\hspace{0.02cm}
+\section*{Exercise 14.6}
+Throughout, let $f(X) = X^2 - 2 \in \mathbb{Q}[X]$ and $L = \mathbb{Q}[X]\slash (X^2 - 2)$. For a polynomial $a(X) \in \mathbb{Q}[X]$, $[a(X)] \in L$ denotes its congruence class modulo $f(X)$, see Definition 14.1~\cite{Algebra}.
+
+\subsection*{Show that $L = \mathbb{Q}[X]\slash (X^2 - 2)$ is a field}
+The plan is to use Corollary 14.6~\cite{Algebra}, which says that if $K$ is a field and $f(X) \in K[X]$ is irreducible (of degree $> 1$, see the errata list), then the quotient ring $K[X]\slash (f(X))$ is a field containing $K$.\\
+$\mathbb{Q}$ is a field (Definition 12.4~\cite{Algebra}) and $\deg f(X) = 2 > 1$, so what is left is to show that $X^2 - 2$ is irreducible in $\mathbb{Q}[X]$.\\
+\newline
+\textbf{$X^2 - 2$ has no roots in $\mathbb{Q}$.}\\
+Assume for contradiction that there is a $\gamma \in \mathbb{Q}$ with $f(\gamma) = 0$. Then
+\begin{equation*}
+    \gamma^2 - 2 = 0 \implies \gamma^2 = 2 \implies \gamma = \sqrt{2} \quad \text{or} \quad \gamma = -\sqrt{2}
+\end{equation*}
+If $\gamma = \sqrt{2}$, this contradicts Proposition 2.14~\cite{Algebra}, which says that $\sqrt{2}$ is irrational.
+If $\gamma = -\sqrt{2}$, then $\sqrt{2} = -\gamma \in \mathbb{Q}$, which is the same contradiction.\\
+Hence $X^2 - 2$ has no roots in $\mathbb{Q}$.\\
+\newline
+\textbf{$X^2 - 2$ is irreducible in $\mathbb{Q}[X]$.}\\
+By Exercise 13.14(1)~\cite{Algebra} (shown in class), a polynomial of degree 2 with coefficients in a field $K$ either has 2 distinct roots in $K$, a double root in $K$, or is irreducible over $K$.\\
+$X^2 - 2$ has degree 2 and no roots in $\mathbb{Q}$, so it must be irreducible over $\mathbb{Q}$.\\
+\newline
+\textbf{Conclusion.}\\
+Since $X^2 - 2$ is irreducible in $\mathbb{Q}[X]$ and has degree $2 > 1$, Corollary 14.6~\cite{Algebra} gives that
+\begin{equation*}
+    L = \mathbb{Q}[X]\slash (X^2 - 2)
+\end{equation*}
+is a field that contains $\mathbb{Q}$.\\
+\newline
+\textbf{Why this works.}\\
+To make it clear what Corollary 14.6~\cite{Algebra} actually does here: a field is a commutative ring where every non-zero element is a unit (Definition 12.4~\cite{Algebra}). Let $[a(X)] \neq [0]$ in $L$. By Remark 14.2~\cite{Algebra} there is a unique $r(X) \in \mathbb{Q}[X]$ with $\deg r(X) < 2$ and $[a(X)] = [r(X)]$, and $r(X) \neq 0$ since $[a(X)] \neq [0]$.\\
+Since $X^2 - 2$ is irreducible, its only divisors are constants and constant multiples of $X^2 - 2$ itself. A constant multiple of $X^2 - 2$ can not divide $r(X)$, since $r(X) \neq 0$ has degree $< 2$ (Theorem 13.1(a)~\cite{Algebra}). So the only common divisors of $r(X)$ and $X^2 - 2$ are constants, i.e.\ they are coprime, and by Theorem 14.5~\cite{Algebra} $[r(X)]$ is a unit in $L$.\\
+So every non-zero element of $L$ has a multiplicative inverse, which is exactly what it means for $L$ to be a field.
+
+\subsection*{Show that every element of L can be written uniquely as $a + b \sqrt{2} $ where  $a,b \in \mathbb{Q}$}
+First we have to make sense of what $\sqrt{2}$ and $a,b \in \mathbb{Q}$ mean inside $L$.
+\begin{enumerate}
+    \item We identify $a \in \mathbb{Q}$ with the class of the constant polynomial $[a] \in L$. This is how $\mathbb{Q} \subseteq L$ in Corollary 14.6~\cite{Algebra}. Different rational numbers give different classes, since if $[a] = [b]$ then $X^2 - 2 \mid a - b$, and a polynomial of degree 2 can only divide a constant if the constant is 0 (Theorem 13.1(a)~\cite{Algebra}), so $a = b$.
+    \item We let $\sqrt{2} := [X] \in L$. This is a reasonable name, since $X^2 - 2 = (X^2 - 2) \cdot 1$ gives $X^2 \equiv 2 \mod X^2 - 2$, so by Definition 14.4~\cite{Algebra}
+    \begin{equation*}
+        [X]^2 = [X^2] = [2]
+    \end{equation*}
+    i.e.\ $[X]$ is an element of $L$ whose square is $2$. This is also the root $\alpha = [X]$ of $X^2 - 2$ from Corollary 14.6~\cite{Algebra}.
+\end{enumerate}
+With this notation, $a + b\sqrt{2}$ means $[a] + [b][X] = [a + bX]$, using Definition 14.4~\cite{Algebra}.\\
+\newline
+\textbf{Existence.}\\
+Let $[g(X)] \in L$ be arbitrary. By Remark 14.2~\cite{Algebra} (which uses division with remainder, Theorem 13.4~\cite{Algebra}) there is a polynomial $r(X) \in \mathbb{Q}[X]$ with $\deg r(X) < \deg (X^2 - 2) = 2$ such that $[g(X)] = [r(X)]$.\\
+Since $\deg r(X) < 2$ we can write $r(X) = a + bX$ for some $a, b \in \mathbb{Q}$ (allowing $a$ or $b$ to be $0$), and so
+\begin{equation*}
+    [g(X)] = [a + bX] = [a] + [b][X] = a + b\sqrt{2}
+\end{equation*}
+\textbf{Uniqueness.}\\
+Assume that $a + b\sqrt{2} = c + d\sqrt{2}$ for $a,b,c,d \in \mathbb{Q}$. Then
+\begin{align*}
+    & [a + bX] = [c + dX] \\
+    & \implies a + bX \equiv c + dX \mod X^2 - 2 \\
+    & \implies X^2 - 2 \mid (a - c) + (b - d)X
+\end{align*}
+If $(a - c) + (b - d)X \neq 0$ it would have degree at most 1, but any non-zero multiple $(X^2 - 2)h(X)$ has degree $2 + \deg h(X) \geq 2$ by Theorem 13.1(a)~\cite{Algebra}. So $(a - c) + (b - d)X$ must be the zero polynomial, i.e.
+\begin{equation*}
+    a = c \quad \text{and} \quad b = d
+\end{equation*}
+Hence every element of $L$ can be written uniquely as $a + b\sqrt{2}$ with $a, b \in \mathbb{Q}$.
+
+\subsection*{Find the multiplicative inverse of a $a + b \sqrt{2} \neq 0 \in L$}
+Let $a + b\sqrt{2} = [a + bX] \neq 0$. By Theorem 14.5~\cite{Algebra} the inverse is $[s(X)]$, where $s(X)$ comes from Bezout's identity
+\begin{equation*}
+    (a + bX)s(X) + (X^2 - 2)t(X) = 1
+\end{equation*}
+Instead of running the extended Euclidean algorithm with general $a$ and $b$, we can find $s(X)$ and $t(X)$ directly by using the "conjugate" $a - bX$, the same trick as for complex numbers:
+\begin{align*}
+    (a + bX)(a - bX) &= a^2 - b^2X^2 \\
+    &= a^2 - b^2X^2 + b^2(X^2 - 2) - b^2(X^2 - 2) \\
+    &= a^2 - 2b^2 - b^2(X^2 - 2)
+\end{align*}
+so
+\begin{equation} \label{bezout146}
+    (a + bX)(a - bX) + (X^2 - 2) \cdot b^2 = a^2 - 2b^2
+\end{equation}
+To get $1$ on the right hand side we want to divide by $a^2 - 2b^2$, so we must check that it is not $0$.\\
+\newline
+\textbf{$a^2 - 2b^2 \neq 0$.}
+\begin{enumerate}
+    \item If $b = 0$, then $a \neq 0$ since $a + b\sqrt{2} \neq 0$, so $a^2 - 2b^2 = a^2 \neq 0$.
+    \item If $b \neq 0$, assume for contradiction that $a^2 - 2b^2 = 0$. Then
+    \begin{equation*}
+        a^2 = 2b^2 \implies \left(\frac{a}{b}\right)^2 = 2 \implies \frac{a}{b} = \pm\sqrt{2}
+    \end{equation*}
+    but $\frac{a}{b} \in \mathbb{Q}$, which contradicts Proposition 2.14~\cite{Algebra} as in the first part.
+\end{enumerate}
+So $a^2 - 2b^2 \neq 0$. (This is the same reason $X^2 - 2$ has no roots in $\mathbb{Q}$.)\\
+\newline
+\textbf{The inverse.}\\
+Dividing \eqref{bezout146} by $a^2 - 2b^2$ gives Bezout's identity
+\begin{equation*}
+    (a + bX) \cdot \underbrace{\frac{a - bX}{a^2 - 2b^2}}_{s(X)} + (X^2 - 2) \cdot \underbrace{\frac{b^2}{a^2 - 2b^2}}_{t(X)} = 1
+\end{equation*}
+and since $(X^2 - 2)t(X) \equiv 0 \mod X^2 - 2$, Theorem 14.5~\cite{Algebra} gives
+\begin{equation*}
+    \boxed{(a + b\sqrt{2})^{-1} = \left[\frac{a - bX}{a^2 - 2b^2}\right] = \frac{a}{a^2 - 2b^2} - \frac{b}{a^2 - 2b^2}\sqrt{2}}
+\end{equation*}
+Note that this is again of the form from the second part, with $\frac{a}{a^2 - 2b^2}, \frac{-b}{a^2 - 2b^2} \in \mathbb{Q}$.\\
+\newline
+\textbf{Sanity check.} Using $[X]^2 = [2]$:
+\begin{equation*}
+    (a + b\sqrt{2}) \cdot \frac{a - b\sqrt{2}}{a^2 - 2b^2} = \frac{a^2 - b^2(\sqrt{2})^2}{a^2 - 2b^2} = \frac{a^2 - 2b^2}{a^2 - 2b^2} = 1
+\end{equation*}
+\textbf{Example.} For $a = b = 1$ we get $a^2 - 2b^2 = -1$, so $(1 + \sqrt{2})^{-1} = -1 + \sqrt{2}$, and indeed $(1 + \sqrt{2})(-1 + \sqrt{2}) = 2 - 1 = 1$.
+
+\printbibliography
+\end{document}
