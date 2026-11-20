@@ -1,15 +1,15 @@
 [0] Config.pm:329> INFO - This is Biber 2.22
-[1] Config.pm:332> INFO - Logfile is 'main.blg'
-[369] biber-MSWIN64:342> INFO - === 
-[542] Biber.pm:421> INFO - Reading 'main.bcf'
-[708] Biber.pm:1002> INFO - Found 1 citekeys in bib section 0
-[725] Biber.pm:4487> INFO - Processing section 0
-[753] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
-[932] bibtex.pm:1713> INFO - LaTeX decoding ...
-[955] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
-[1069] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[1069] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[1070] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'en-US'
-[1070] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[1072] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[1073] bbl.pm:779> INFO - Output to main.bbl
+[0] Config.pm:332> INFO - Logfile is 'main.blg'
+[237] biber-MSWIN64:342> INFO - === 
+[348] Biber.pm:421> INFO - Reading 'main.bcf'
+[605] Biber.pm:1002> INFO - Found 1 citekeys in bib section 0
+[665] Biber.pm:4487> INFO - Processing section 0
+[684] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
+[844] bibtex.pm:1713> INFO - LaTeX decoding ...
+[857] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[932] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[932] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[932] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'en-US'
+[932] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[936] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[937] bbl.pm:779> INFO - Output to main.bbl

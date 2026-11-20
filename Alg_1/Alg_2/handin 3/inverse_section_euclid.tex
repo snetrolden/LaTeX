@@ -1,0 +1,75 @@
+\subsection*{Find the multiplicative inverse of a $a + b \sqrt{2} \neq 0 \in L$}
+Let $a + b\sqrt{2} = [a + bX] \neq 0$. From the first part, $L$ is a field, so the inverse exists, and by Theorem 14.5~\cite{Algebra} it is $[s(X)]$, where $s(X)$ comes from Bezout's identity
+\begin{equation} \label{bezout146}
+    (a + bX)s(X) + (X^2 - 2)t(X) = 1
+\end{equation}
+which we find using the extended Euclidean algorithm for polynomials, see Theorem 13.15~\cite{Algebra}.\\
+\newline
+\textbf{The case $b = 0$.}\\
+Then $a + b\sqrt{2} = [a]$ with $a \neq 0$, and since $a \in \mathbb{Q}$ we simply get $[a]^{-1} = \left[\frac{1}{a}\right]$, since $[a]\left[\frac{1}{a}\right] = [1]$.\\
+\newline
+\textbf{The case $b \neq 0$.}\\
+First we show that $a^2 - 2b^2 \neq 0$, which we will need below. Assume for contradiction that $a^2 - 2b^2 = 0$. Then
+\begin{equation*}
+    a^2 = 2b^2 \implies \left(\frac{a}{b}\right)^2 = 2 \implies \frac{a}{b} = \pm\sqrt{2}
+\end{equation*}
+but $\frac{a}{b} \in \mathbb{Q}$, which contradicts Proposition 2.14~\cite{Algebra}, as in the first part. Hence $a^2 - 2b^2 \neq 0$.\\
+\newline
+Now run the extended Euclidean algorithm with $r_0 = X^2 - 2$ and $r_1 = a + bX$, where $s_i$ is the coefficient of $a + bX$ and $t_i$ is the coefficient of $X^2 - 2$, such that
+\begin{equation*}
+    r_i = (a + bX)s_i(X) + (X^2 - 2)t_i(X)
+\end{equation*}
+for every $i$, with the usual recursion $s_{i+1} = s_{i-1} - q_i s_i$ and $t_{i+1} = t_{i-1} - q_i t_i$.\\
+\newline
+\textbf{Step 1:} divide $r_0 = X^2 - 2$ by $r_1 = a + bX$ (polynomial division, Theorem 13.4~\cite{Algebra}). We get the quotient $q_1(X) = \frac{1}{b}X - \frac{a}{b^2}$, since
+\begin{equation*}
+    (a + bX)\left(\frac{1}{b}X - \frac{a}{b^2}\right) = \frac{a}{b}X - \frac{a^2}{b^2} + X^2 - \frac{a}{b}X = X^2 - \frac{a^2}{b^2}
+\end{equation*}
+so the remainder is
+\begin{equation*}
+    r_2 = (X^2 - 2) - \left(X^2 - \frac{a^2}{b^2}\right) = \frac{a^2}{b^2} - 2 = \frac{a^2 - 2b^2}{b^2}
+\end{equation*}
+which has degree $0 < 1 = \deg r_1$, as it should. Since $a^2 - 2b^2 \neq 0$, we have $r_2 \neq 0$.\\
+\newline
+\textbf{Step 2:} divide $r_1 = a + bX$ by $r_2$. Since $r_2$ is a non-zero constant, it divides $a + bX$ with remainder $r_3 = 0$, so the algorithm stops, and the last non-zero remainder is $r_2$.\\
+\newline
+This gives the following table:
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$i$ & $r_i$ & $q_i$ & $s_i$ & $t_i$ \\ \hline
+0 & $X^2 - 2$ & -- & $0$ & $1$ \\ \hline
+1 & $a + bX$ & $\frac{1}{b}X - \frac{a}{b^2}$ & $1$ & $0$ \\ \hline
+2 & $\frac{a^2 - 2b^2}{b^2}$ & -- & $-\frac{1}{b}X + \frac{a}{b^2}$ & $1$ \\ \hline
+\end{tabular}
+\vspace{0.2cm}
+\caption{Extended Euclidean algorithm for $X^2 - 2$ and $a + bX$ in $\mathbb{Q}[X]$}
+\label{tab:extended_euclid_146}
+\end{table}
+where $s_2 = s_0 - q_1 s_1 = 0 - q_1(X) = -\frac{1}{b}X + \frac{a}{b^2}$ and $t_2 = t_0 - q_1 t_1 = 1 - 0 = 1$.\\
+\newline
+Row $2$ gives
+\begin{equation*}
+    (a + bX)\left(-\frac{1}{b}X + \frac{a}{b^2}\right) + (X^2 - 2) \cdot 1 = \frac{a^2 - 2b^2}{b^2}
+\end{equation*}
+Since the greatest common divisor is a non-zero constant, $a + bX$ and $X^2 - 2$ are coprime, as expected from the first part. To get $1$ on the right hand side, as in \eqref{bezout146}, multiply both sides by $\frac{b^2}{a^2 - 2b^2}$ (allowed since $a^2 - 2b^2 \neq 0$):
+\begin{equation*}
+    (a + bX)\underbrace{\left(-\frac{1}{b}X + \frac{a}{b^2}\right)\frac{b^2}{a^2 - 2b^2}}_{s(X)} + (X^2 - 2)\underbrace{\frac{b^2}{a^2 - 2b^2}}_{t(X)} = 1
+\end{equation*}
+where
+\begin{equation*}
+    s(X) = \frac{-bX + a}{a^2 - 2b^2} = \frac{a - bX}{a^2 - 2b^2}
+\end{equation*}
+Since $(X^2 - 2)t(X) \equiv 0 \mod X^2 - 2$, Theorem 14.5~\cite{Algebra} gives
+\begin{equation*}
+    \boxed{(a + b\sqrt{2})^{-1} = \left[\frac{a - bX}{a^2 - 2b^2}\right] = \frac{a}{a^2 - 2b^2} - \frac{b}{a^2 - 2b^2}\sqrt{2}}
+\end{equation*}
+Note that this is again of the form from the second part, with $\frac{a}{a^2 - 2b^2}, \frac{-b}{a^2 - 2b^2} \in \mathbb{Q}$. Also, for $b = 0$ the formula gives $\frac{a}{a^2} = \frac{1}{a}$, so it agrees with the first case, and the formula holds for every $a + b\sqrt{2} \neq 0$.\\
+\newline
+\textbf{Sanity check.} Using $[X]^2 = [2]$:
+\begin{equation*}
+    (a + b\sqrt{2}) \cdot \frac{a - b\sqrt{2}}{a^2 - 2b^2} = \frac{a^2 - b^2(\sqrt{2})^2}{a^2 - 2b^2} = \frac{a^2 - 2b^2}{a^2 - 2b^2} = 1
+\end{equation*}
+\textbf{Example.} For $a = b = 1$ we get $a^2 - 2b^2 = -1$, so $(1 + \sqrt{2})^{-1} = -1 + \sqrt{2}$, and indeed $(1 + \sqrt{2})(-1 + \sqrt{2}) = 2 - 1 = 1$.

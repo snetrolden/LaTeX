@@ -1,0 +1,211 @@
+%%%%%     PACKS     %%%%%
+\documentclass[12pt]{article}
+\usepackage[margin=1in,headsep=.60in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[table, dvipsnames]{xcolor}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{mdframed} %For box around text
+\usepackage{hyperref} %For hyperlinks in the PDF
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+}
+\urlstyle{same}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{pgfplots}
+\graphicspath{{Images/}}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage{cleveref}
+\usepackage[labelformat=simple]{subcaption}
+\usepackage{grffile}
+\usepackage{gensymb}
+\usepackage{float}
+\usepackage[shortlabels]{enumitem}
+\usepackage{enumitem}
+\setlistdepth{9}
+\usepackage{biblatex} %Imports biblatex package
+\addbibresource{references.bib}
+\usepackage{outlines}
+\usepackage{minted}
+\usepackage{pdflscape}
+\usepackage{everypage}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{afterpage}
+\usepackage[labelfont=bf, font=small]{caption}
+\usepackage{upgreek}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{listings}
+
+% style sheet for code
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\usepackage{lastpage}
+%%%%%     COMMANDS     %%%%%
+%%%% Blue box for subsection text (not figures) %%%%
+\newenvironment{bluebox}
+  {\begin{mdframed}[backgroundcolor=blue!5,linecolor=blue!40,roundcorner=8pt]}
+  {\end{mdframed}}
+
+%%%% Simple neutral box for figures %%%%
+\newenvironment{figbox}
+  {\begin{mdframed}[roundcorner=8pt,shadow=true,shadowsize=4pt,shadowcolor=black!40]}
+  {\end{mdframed}}
+
+\begin{document}
+
+\begin{titlepage}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+\center
+
+\textsc{\LARGE Aarhus University}\\[1.5cm]
+\textsc{\Large Department Of Mathematics}\\[0.5cm]
+\textsc{\large Introduction to Algebra 2}\\[0.5cm]
+    
+
+\HRule\\[0.4cm]
+    \center 
+    {\huge\bfseries  Handin 3}\\[0.4cm] % Title of your document
+\HRule\\[1.5cm]
+
+\begin{minipage}{0.4\textwidth}
+        \begin{flushleft}
+            \large
+            \textit{Author}\\   
+            Søren M. \textsc{Damsgaard}\\
+                 % Your name
+        \end{flushleft}
+    \end{minipage}
+~
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushright}
+            \large
+            \textit{Student number}\\
+            \textbf{202309814}\\
+                 % Studienummer\
+            
+        \end{flushright}
+    \end{minipage}
+
+\vfill\vfill\vfill % Position the date 3/4 down the remaining page
+    
+    {\large\today}
+
+\vfill\vfill
+    \includegraphics[width=0.2\textwidth]{Aarhus_University_seal.png}\\[1cm] % Include a department/university logo - this will require the graphicx package
+    
+
+\vfill
+\end{titlepage}
+%%%%%      CHAPTERS      %%%%%
+\hspace{0.02cm}
+\section*{Exercise 14.6}
+\subsection*{Show that $L = \mathbb{Q}[X]\slash (X^2 - 2)$ is a field}
+We'll use Corollary 14.6~\cite{Algebra}, that says that if $K$ is a field and $f(X) \in K[X]$ is irreducible (of degree $> 1$), then the ring $K[X]\slash (f(X))$ is a field containing $K$.\\
+$\mathbb{Q}$ is a field (Definition 12.4~\cite{Algebra}) and it's trivial to see that $\deg f(X) = 2 > 1$, so we only need to show that $X^2 - 2$ is irreducible in $\mathbb{Q}[X]$.\\
+\newline
+From Exercise 13.14(1)~\cite{Algebra}, a polynomial of degree 2 in a field $K$ either has 2 distinct roots, a double root or is irreducible over/in $K$.\\
+\textbf{The Roots! of $f(X)$.}\\
+The roots can be found when $f(X) = 0$, so when $X^2 -2 = 0 \implies X = \pm\sqrt{2}$. Since $\sqrt{2} \notin \mathbb{Q}$, the polynomial $X^2 - 2$ has no roots in $\mathbb{Q}$ and must be irreducibel according to exercise 13.14.\\
+\newline
+Since $X^2 - 2$ is irreducible in $\mathbb{Q}[X]$ and has degree $2 > 1$, Corollary 14.6~\cite{Algebra} gives that
+\begin{equation*}
+    L = \mathbb{Q}[X]\slash (X^2 - 2)
+\end{equation*}
+is a field that contains $\mathbb{Q}$.\\
+
+\subsection*{Show that every element of L can be written uniquely as $a + b \sqrt{2} $ where  $a,b \in \mathbb{Q}$}
+Firstly we'll use the notation $\sqrt{2} = [X]$.\\
+With this notation, $a + b\sqrt{2}$ means $[a] + [b][X] = [a + bX]$, using Definition 14.4~\cite{Algebra} to combine the congruence classes.\\
+\newline
+Let $[g(X)] \in L$ be random. From Remark 14.2~\cite{Algebra} there is a polynomial $r(X) \in \mathbb{Q}[X]$ with $\deg r(X) < \deg (X^2 - 2) = 2$ such that $[g(X)] = [r(X)]$, since in $L$ any multiplier of $f(X)$, like $f(X)\cdot q((X))$, is considered 0.\\
+Since $\deg r(X) < 2$ we can write as a polynomial on the form $r(X) = a + bX$ for some $a, b \in \mathbb{Q}$, so defining $g(X)$ and using the notation for $\sqrt{2}$ we get the existence of $a + b\sqrt{2}$:
+\begin{equation*}
+    [g(X)] = [a + bX] = [a] + [b][X] = a + b\sqrt{2}
+\end{equation*}
+so every element of $L$ can be written as $a + b\sqrt{2}$ for some $a, b \in \mathbb{Q}$.\\
+\newline
+Now to show uniqueness, assume that $a + b\sqrt{2} = c + d\sqrt{2}$ for $a,b,c,d \in \mathbb{Q}$. Then
+\begin{align*}
+    & [a + bX] = [c + dX] \quad \text{Remember $\sqrt{2} = [X]$} \\ 
+    & \implies a + bX \equiv c + dX \mod X^2 - 2 \quad \text{def 14.1~\cite{Algebra}}\\
+    & \implies X^2 - 2 \mid (a - c) + (b - d)X \quad \text{The difference of $(a +bX)-(c+dX)$}
+\end{align*}
+If the difference $h(X) = (a - c) + (b - d)X \neq 0$ it's degree is atmost 1, and we know that $X^2 -2$ divides it, which means $h(X) = (X^2 - 2)k(X)$ for some polynomial $k(X)$.\\
+\newline
+From Theorem 13.1~\cite{Algebra} we know that $\deg h(X) = \deg (X^2 - 2) + \deg k(X)$, but $\deg h(X) \leq 1$ and $\deg (X^2 - 2) = 2$, so $\deg k(X) \leq -1$, which is impossible,
+so $h(X) = 0$, which means $(a - c) + (b - d)X = 0$ and $h(X)$ is the zero polynomial and it's coefficients are zero, leading to
+\begin{equation*}
+    a = c \quad \text{and} \quad b = d
+\end{equation*}
+Hence every element of $L$ can be written uniquely as $a + b\sqrt{2}$ or $a + b[X]$ with $a, b \in \mathbb{Q}$.
+
+\subsection*{Find the multiplicative inverse of a $a + b \sqrt{2} \neq 0 \in L$}
+By Theorem 14.5~\cite{Algebra} the inverse of $[a + bX]$ is $[s(X)]$, where $(a + bX)s(X) + (X^2 - 2)t(X) = 1$, which we find with the extended Euclidean algorithm.\\
+\newline
+If $b = 0$, the element is just $a \neq 0$, and the inverse is $\frac{1}{a}$.\\
+\newline
+If $b \neq 0$, dividing $X^2 - 2$ by $a + bX$ gives
+\begin{equation*}
+    X^2 - 2 = (a + bX)\left(\frac{1}{b}X - \frac{a}{b^2}\right) + \frac{a^2 - 2b^2}{b^2}
+\end{equation*}
+Here $a^2 - 2b^2 \neq 0$, since otherwise $\left(\frac{a}{b}\right)^2 = 2$, which contradicts that $\sqrt{2}$ is irrational. So the remainder is a non-zero constant, and the algorithm stops here:
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$i$ & $r_i$ & $q_i$ & $s_i$ & $t_i$ \\ \hline
+0 & $X^2 - 2$ & -- & $0$ & $1$ \\ \hline
+1 & $a + bX$ & $\frac{1}{b}X - \frac{a}{b^2}$ & $1$ & $0$ \\ \hline
+2 & $\frac{a^2 - 2b^2}{b^2}$ & -- & $-\frac{1}{b}X + \frac{a}{b^2}$ & $1$ \\ \hline
+\end{tabular}
+\vspace{0.2cm}
+\caption{Extended Euclidean algorithm for $X^2 - 2$ and $a + bX$}
+\end{table}
+Multiplying row 2 by $\frac{b^2}{a^2 - 2b^2}$ gives
+\begin{equation*}
+    (a + bX)\frac{a - bX}{a^2 - 2b^2} + (X^2 - 2)\frac{b^2}{a^2 - 2b^2} = 1
+\end{equation*}
+hence by Theorem 14.5~\cite{Algebra}
+\begin{equation*}
+    (a + b\sqrt{2})^{-1} = \frac{a}{a^2 - 2b^2} - \frac{b}{a^2 - 2b^2}\sqrt{2}
+\end{equation*}
+which also gives $\frac{1}{a}$ when $b = 0$, so it works for all $a + b\sqrt{2} \neq 0$.
+\printbibliography
+\end{document}
