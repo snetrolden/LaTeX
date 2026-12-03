@@ -153,31 +153,58 @@ is a field that contains $\mathbb{Q}$.\\
 Firstly we'll use the notation $\sqrt{2} = [X]$.\\
 With this notation, $a + b\sqrt{2}$ means $[a] + [b][X] = [a + bX]$, using Definition 14.4~\cite{Algebra} to combine the congruence classes.\\
 \newline
+<<<<<<< HEAD
 Let $[g(X)] \in L$ be random. By division with remainder, Theorem 13.4~\cite{Algebra}, there are unique polynomials $q(X), r(X) \in \mathbb{Q}[X]$ with $\deg r(X) < \deg (X^2 - 2) = 2$ such that
 \begin{equation*}
     g(X) = (X^2 - 2)q(X) + r(X)
 \end{equation*}
 Since $(X^2 - 2)q(X) \equiv 0 \mod X^2 - 2$, we get $[g(X)] = [r(X)]$ (this is Remark 14.2~\cite{Algebra}).\\
 Since $\deg r(X) < 2$ we can write it on the form $r(X) = a + bX$ for some $a, b \in \mathbb{Q}$, and using the notation for $\sqrt{2}$ we get the existence of $a + b\sqrt{2}$:
+=======
+Let $[g(X)] \in L$ be random. From Remark 14.2~\cite{Algebra} there is a polynomial $r(X) \in \mathbb{Q}[X]$ with $\deg r(X) < \deg (X^2 - 2) = 2$ such that $[g(X)] = [r(X)]$, since in $L$ any multiplier of $f(X)$, like $f(X)\cdot q((X))$, is considered 0.\\
+Since $\deg r(X) < 2$ we can write as a polynomial on the form $r(X) = a + bX$ for some $a, b \in \mathbb{Q}$, so defining $g(X)$ and using the notation for $\sqrt{2}$ we get the existence of $a + b\sqrt{2}$:
+>>>>>>> 31ca97050b41b9169e55f664a3dc42d518a91d0d
 \begin{equation*}
     [g(X)] = [a + bX] = [a] + [b][X] = a + b\sqrt{2}
 \end{equation*}
 so every element of $L$ can be written as $a + b\sqrt{2}$ for some $a, b \in \mathbb{Q}$.\\
 \newline
+<<<<<<< HEAD
 Now to show uniqueness, assume that $[g(X)] = a + b\sqrt{2} = c + d\sqrt{2}$ for $a,b,c,d \in \mathbb{Q}$. By Definition 14.1~\cite{Algebra}, $[g(X)] = [a + bX]$ means that $X^2 - 2 \mid g(X) - (a + bX)$, and similarly for $c + dX$, so
 \begin{align*}
     g(X) &= (X^2 - 2)k_1(X) + (a + bX) \\
     g(X) &= (X^2 - 2)k_2(X) + (c + dX)
 \end{align*}
 for some $k_1(X), k_2(X) \in \mathbb{Q}[X]$. These are two divisions of $g(X)$ by $X^2 - 2$ with remainder of degree $< 2$, so by the uniqueness in Theorem 13.4~\cite{Algebra} the remainders are equal, $a + bX = c + dX$, so $a = c$ and $b = d$.\\
+=======
+Now to show uniqueness, assume that $a + b\sqrt{2} = c + d\sqrt{2}$ for $a,b,c,d \in \mathbb{Q}$. Then
+\begin{align*}
+    & [a + bX] = [c + dX] \quad \text{Remember $\sqrt{2} = [X]$} \\ 
+    & \implies a + bX \equiv c + dX \mod X^2 - 2 \quad \text{def 14.1~\cite{Algebra}}\\
+    & \implies X^2 - 2 \mid (a - c) + (b - d)X \quad \text{The difference of $(a +bX)-(c+dX)$}
+\end{align*}
+If the difference $h(X) = (a - c) + (b - d)X \neq 0$ it's degree is atmost 1, and we know that $X^2 -2$ divides it, which means $h(X) = (X^2 - 2)k(X)$ for some polynomial $k(X)$.\\
+\newline
+From Theorem 13.1~\cite{Algebra} we know that $\deg h(X) = \deg (X^2 - 2) + \deg k(X)$, but $\deg h(X) \leq 1$ and $\deg (X^2 - 2) = 2$, so $\deg k(X) \leq -1$, which is impossible,
+so $h(X) = 0$, which means $(a - c) + (b - d)X = 0$ and $h(X)$ is the zero polynomial and it's coefficients are zero, leading to
+\begin{equation*}
+    a = c \quad \text{and} \quad b = d
+\end{equation*}
+>>>>>>> 31ca97050b41b9169e55f664a3dc42d518a91d0d
 Hence every element of $L$ can be written uniquely as $a + b\sqrt{2}$ or $a + b[X]$ with $a, b \in \mathbb{Q}$.
 
 \subsection*{Find the multiplicative inverse of a $a + b \sqrt{2} \neq 0 \in L$}
 By Theorem 14.5~\cite{Algebra} the inverse of $[a + bX]$ is $[s(X)]$, where $(a + bX)s(X) + (X^2 - 2)t(X) = 1$, which we find with the extended Euclidean algorithm.\\
 \newline
+<<<<<<< HEAD
 If $b = 0$, the element is just $a$, and since $a + b\sqrt{2} \neq 0$ we have $a \neq 0$, so the inverse is $\frac{1}{a}$.\\
 \newline
 If $b \neq 0$, then $a + bX$ is not the zero polynomial, so we can divide $X^2 - 2$ by $a + bX$ (Theorem 13.4~\cite{Algebra}), which gives
+=======
+If $b = 0$, the element is just $a \neq 0$, and the inverse is $\frac{1}{a}$.\\
+\newline
+If $b \neq 0$, dividing $X^2 - 2$ by $a + bX$ gives
+>>>>>>> 31ca97050b41b9169e55f664a3dc42d518a91d0d
 \begin{equation*}
     X^2 - 2 = (a + bX)\left(\frac{1}{b}X - \frac{a}{b^2}\right) + \frac{a^2 - 2b^2}{b^2}
 \end{equation*}
@@ -195,9 +222,15 @@ $i$ & $r_i$ & $q_i$ & $s_i$ & $t_i$ \\ \hline
 \vspace{0.2cm}
 \caption{Extended Euclidean algorithm for $X^2 - 2$ and $a + bX$}
 \end{table}
+<<<<<<< HEAD
 Multiplying row 2 by $\frac{b^2}{a^2 - 2b^2}$, which is allowed since $a^2 - 2b^2 \neq 0$, gives
 \begin{equation*}
     (a + bX)\left(\frac{a}{a^2 - 2b^2} - \frac{b}{a^2 - 2b^2}X\right) + (X^2 - 2)\frac{b^2}{a^2 - 2b^2} = 1
+=======
+Multiplying row 2 by $\frac{b^2}{a^2 - 2b^2}$ gives
+\begin{equation*}
+    (a + bX)\frac{a - bX}{a^2 - 2b^2} + (X^2 - 2)\frac{b^2}{a^2 - 2b^2} = 1
+>>>>>>> 31ca97050b41b9169e55f664a3dc42d518a91d0d
 \end{equation*}
 hence by Theorem 14.5~\cite{Algebra}
 \begin{equation*}
