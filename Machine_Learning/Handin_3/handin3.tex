@@ -1,36 +1,14 @@
-%%%%%     HANDIN 3 TEMPLATE     %%%%%
-% Based on the Handin 2 report. Changes to the preamble:
-%   - removed duplicate packages (caption, enumitem, xcolor)
-%   - removed minted (it needs -shell-escape; listings is already used)
-%   - removed packages the report does not use (pgfplots, grffile, everypage, ...)
-%   - replaced biblatex with a short manual bibliography, so no .bib file is needed
-% Guiding prompts are \todo[inline]{...} notes. Delete each one when the section is written.
-% To hide all notes at once, change the todonotes line to \usepackage[disable]{todonotes}.
-
-%%%%%     PACKAGES     %%%%%
+%%%%%     PACKS     %%%%%
 \documentclass[12pt]{article}
 \usepackage[margin=0.8in,top=0.8in,bottom=0.8in]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[table, dvipsnames]{xcolor}
 \usepackage{array}
-\usepackage{amsmath, amssymb, amsfonts, amsthm}
+\usepackage{amsmath}
 \usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{mdframed}
-\usepackage{graphicx}
-\graphicspath{{Images/}}
-\usepackage[labelfont=bf, font=small]{caption}
-\usepackage[labelformat=simple]{subcaption}
-\usepackage{float}
-\usepackage[shortlabels]{enumitem}
-\usepackage{siunitx}
-\usepackage{upgreek}
-\usepackage{listings}
-\usepackage{lastpage}
-\usepackage[colorinlistoftodos]{todonotes}
-\usepackage{titlesec}
-\usepackage{hyperref}
+\usepackage{mdframed} %For box around text
+\usepackage{hyperref} %For hyperlinks in the PDF
 \hypersetup{
     colorlinks=true,
     linkcolor=blue,
@@ -38,248 +16,296 @@
     urlcolor=cyan,
 }
 \urlstyle{same}
-\usepackage{cleveref} % must be loaded after hyperref
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{pgfplots}
+\graphicspath{{Images/}}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage{cleveref}
+\usepackage[labelformat=simple]{subcaption}
+\usepackage{grffile}
+\usepackage{gensymb}
+\usepackage{float}
+\usepackage[shortlabels]{enumitem}
+\usepackage{enumitem}
+\setlistdepth{9}
+\usepackage{biblatex} %Imports biblatex package
+\addbibresource{references.bib}
+\usepackage{outlines}
+\usepackage{minted}
+\usepackage{pdflscape}
+\usepackage{everypage}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{afterpage}
+\usepackage[labelfont=bf, font=small]{caption}
+\usepackage{upgreek}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{listings}
 
+\usepackage{titlesec}
 \titlespacing*{\section}{0pt}{6pt plus 1pt minus 1pt}{3pt}
 \titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{2pt}
 \titlespacing*{\subsubsection}{0pt}{4pt plus 1pt minus 1pt}{2pt}
 \titlespacing*{\paragraph}{0pt}{3pt plus 1pt minus 1pt}{0.6em}
 
-%%%%%     CODE STYLE     %%%%%
+% style sheet for code
 \definecolor{codegreen}{rgb}{0,0.6,0}
 \definecolor{codegray}{rgb}{0.5,0.5,0.5}
 \definecolor{codepurple}{rgb}{0.58,0,0.82}
 \definecolor{backcolour}{rgb}{0.96,0.96,0.94}
 
 \lstdefinestyle{mystyle}{
-    language=Python,
-    backgroundcolor=\color{backcolour},
+    backgroundcolor=\color{backcolour},   
     commentstyle=\color{codegreen},
     keywordstyle=\color{magenta},
     numberstyle=\tiny\color{codegray},
     stringstyle=\color{codepurple},
     basicstyle=\ttfamily\scriptsize,
-    breakatwhitespace=false,
-    breaklines=true,
-    captionpos=b,
-    keepspaces=true,
-    numbers=left,
-    numbersep=4pt,
-    showspaces=false,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=4pt,                  
+    showspaces=false,                
     showstringspaces=false,
-    showtabs=false,
+    showtabs=false,                  
     tabsize=2,
     upquote=true,
     lineskip=-0.5pt,
     aboveskip=4pt,
     belowskip=4pt
 }
+
 \lstset{style=mystyle}
 
+\usepackage{lastpage}
 %%%%%     COMMANDS     %%%%%
-% Blue box for highlighted text (not figures)
+%%%% Blue box for subsection text (not figures) %%%%
 \newenvironment{bluebox}
   {\begin{mdframed}[backgroundcolor=blue!5,linecolor=blue!40,roundcorner=8pt]}
   {\end{mdframed}}
 
-% Neutral box for figures
+%%%% Simple neutral box for figures %%%%
 \newenvironment{figbox}
-  {\begin{mdframed}[roundcorner=8pt]}
+  {\begin{mdframed}[roundcorner=8pt,shadow=true,shadowsize=4pt,shadowcolor=black!40]}
   {\end{mdframed}}
-
-% Inserts an image if the file exists, otherwise a grey placeholder box,
-% so the document compiles before all plots are saved.
-% Usage: \plot{width}{filename}
-\newcommand{\plot}[2]{%
-  \IfFileExists{Images/#2}%
-    {\includegraphics[width=#1]{#2}}%
-    {\fbox{\parbox[c][0.45#1][c]{#1}{\centering\small\color{gray} Missing: Images/\detokenize{#2}}}}%
-}
-
-\newcommand{\DP}{\mathcal{D}_P}
-\newcommand{\DF}{\mathcal{D}_F}
-\DeclareMathOperator{\softmax}{softmax}
 
 \begin{document}
 
-%%%%%     TITLE PAGE     %%%%%
 \begin{titlepage}
 \newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
 \center
 
 \textsc{\LARGE Aarhus University}\\[1.5cm]
 \textsc{\Large Department Of Computer Science}\\[0.5cm]
 \textsc{\large Machine Learning}\\[0.5cm]
 \textsc{\large Group 30}\\[0.5cm]
+    
 
 \HRule\\[0.4cm]
-    {\huge\bfseries Handin 3}\\[0.2cm]
-    {\large Semi-Supervised Deep Learning}\\[0.4cm]
+    \center 
+    {\huge\bfseries  Handin 3}\\[0.4cm] % Title of your document
 \HRule\\[1.5cm]
 
 \begin{minipage}{0.4\textwidth}
-    \begin{flushleft}
-        \large
-        \textit{Author}\\
-        Søren M. \textsc{Damsgaard}\\
-        Alexander \textsc{Eriksen}\\
-        Thor \textsc{Behrmann}
-    \end{flushleft}
-\end{minipage}
+        \begin{flushleft}
+            \large
+            \textit{Author}\\   
+            Søren M. \textsc{Damsgaard}\\
+            Alexander \textsc{Eriksen}\\
+            Thor \textsc{Behrmann}
+                 % Your name
+        \end{flushleft}
+    \end{minipage}
 ~
-\begin{minipage}{0.4\textwidth}
-    \begin{flushright}
-        \large
-        \textit{Student number}\\
-        \textbf{202309814}\\
-        \textbf{202408929}\\
-        \textbf{202410271}
-    \end{flushright}
-\end{minipage}
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushright}
+            \large
+            \textit{Student number}\\
+            \textbf{202309814}\\
+            \textbf{202408929}\\
+            \textbf{202410271}
+                 % Studienummer\
+            
+        \end{flushright}
+    \end{minipage}
 
-\vfill\vfill\vfill
+\vfill\vfill\vfill % Position the date 3/4 down the remaining page
+    
     {\large\today}
+
 \vfill\vfill
-    \IfFileExists{Images/Aarhus_University_seal.png}{\includegraphics[width=0.2\textwidth]{Aarhus_University_seal.png}}{}\par\vspace{1cm}
+    \includegraphics[width=0.2\textwidth]{Aarhus_University_seal.png}\\[1cm] % Include a department/university logo - this will require the graphicx package
+    
+
 \vfill
 \end{titlepage}
+%%%%%      CHAPTERS      %%%%%
+\hspace{0.02cm}
+\section*{Short answers}
 
-%%%%%     SECTIONS     %%%%%
+\subsubsection*{Where are we ensuring that the finetuning does not affect the feature extractor?}
+This happens in \texttt{main.py}, where the optimizer for the finetuning is made.
+\begin{lstlisting}[language=Python]
+optimizer = optim.SGD(network.generalizer.parameters(), lr=0.01)
+\end{lstlisting}
+The optimizer only gets the weights of the \texttt{generalizer}, so that's the only thing
+ that gets updated during finetuning. The convolution layers AKA the feature extractor stay the same. 
+  The \texttt{generalize} method that we wrote runs the image through the feature extractor and then the generalizer:
+\begin{lstlisting}[language=Python]
+x = self.apply_convs(x)
+x = self.generalizer(x)
+\end{lstlisting}
 
-\section{Introduction}
-\todo[inline]{3--5 sentences. What is the experiment? Pretrain a CNN feature extractor on $\DP$, freeze it, and train only a new linear head on $\DF$. What are you comparing (no augmentation, collage, mixup) and over which range of samples per class ($s \in \{1,2,4,8,16,32,64\}$, finetuning always on 256 per class)?}
+\subsubsection*{How does the code work that gets k samples per class for the pre-training dataset?}
+This was given to us in \texttt{get\_data.py}. The \texttt{get\_subsampled\_dataset()} method goes through every class, finds all the images with the chosen label, and then picks $k$ of them at random. Then end it puts all the found images/labels together into a smaller set, so every class has the same number of images. Classes with no images are skipped.
 
-%-----------------------------------------------------------
-\section{Short answers}
+\subsubsection*{What is the forward\_call parameter responsible for in the train() method?}
+In \texttt{train\_step} the line is \texttt{output = forward\_call(data)}, so \texttt{forward\_call} decides which method/header the network uses to make its predictions. 
+During pretraining it is \texttt{network.forward}, and during finetuning it is 
+\texttt{network.generalize}. This way the same training method can be used for both.
 
-\subsection{Where do we ensure that finetuning does not affect the feature extractor?}
-\todo[inline]{Point to the exact file and line. Hint: look at which parameters the finetuning optimizer is given in \texttt{main.py}. Explain why that is enough to keep the conv layers fixed.}
+\subsubsection*{Describe how the augment() method works.}
+\texttt{augment()} takes a batch of images and an augmentation, mixup or collage. 
+For every image in the batch it picks another non-repeating random image from the same batch, and combines the two with the chosen augmentation. The labels are combined the same way, so if the new image is 70\% of image A and 30\% of image B, the label also becomes 70\% A and 30\% B. 
+In the end it returns the new images and labels as PyTorch stuff.
 
-\subsection{How does the code get $s$ samples per class for the pre-training dataset?}
-\todo[inline]{Walk through \texttt{get\_subsampled\_dataset} in \texttt{get\_data.py}: how indices are found per class, how they are drawn, and what is returned. Check whether \texttt{np.random.choice} samples with or without replacement here, and what that means for small $s$.}
+\subsubsection*{If we pre-train and finetune on the same dataset, is there any reason to do the finetuning step?}
+Yes!. The generalizer is a different layer than the pretrainer and it has to be trained before it can be used. Also, the pretraining only uses a few samples per class, while the finetuning uses a lot more per class. And mostly, the finetuning is how we test how good the features from the pretraining are, so we need it to compare all four experiments.
 
-\subsection{What is the \texttt{forward\_call} parameter responsible for in \texttt{train()}?}
-\todo[inline]{Which function is passed in during pretraining and which during finetuning? What does that decide about the path through the network (which head is used)?}
+\section*{Prediction questions}
 
-\subsection{How does \texttt{augment()} work?}
-\todo[inline]{Describe the steps: choosing a partner image for each image in the batch (never itself), applying the augmentation, and building the soft target $y = \alpha\, e_{y_i} + (1-\alpha)\, e_{y_j}$. Note which targets the loss then sees.}
+\subsubsection*{Will the collage and mixup data augmentations help achieve higher finetune accuracies? Which do you expect will be more effective?}
+We think both collage and mixup will probably help get a higher accuracy, since they both create more training examples for the network to learn from. As for what will perform best, we guess mixup, since it blends the whole of both images together instead of only using selected pieces of each original.
 
-\subsection{If we pre-train and finetune on the same dataset, is there any reason to finetune?}
-\todo[inline]{What does the finetuning head learn that the pretraining head did not? Consider the different number of samples (s vs.\ 256 per class), and that the generalizer head starts untrained.}
+\subsubsection*{What relationship do you expect between the number of samples in the pre-training dataset and the finetuning accuracy? Does this change with data augmentations?}
+We are pretty sure that more samples per class will give a better accuracy. With data augmentation, we think the number of samples will probably matter less. The augmentations basically give the network more examples to train on, which helps a lot when the original number of samples is small, but less when there are already a lot of samples.
 
-%-----------------------------------------------------------
-\section{Predictions}
-\begin{bluebox}
-These predictions were written before any experiments were run.
-\end{bluebox}
+\clearpage
+\section*{The code}
+We had to write three things: the network, the two augmentations and the loss function. 
+All of it passes the tests in \texttt{test\_cases.py}.
 
-\subsection{Will collage and mixup give higher finetune accuracies? Which will be more effective?}
-\todo[inline]{Your prediction and a short reason. Do not edit this after running the experiments; compare in the discussion instead.}
+\subsubsection*{The network}
+The feature extractor is two layers of convolution, max-pool and ReLU, and then the two heads are just a linear layer each, we switch between.
+\begin{lstlisting}[language=Python]
+def apply_convs(self, x):
+    x = F.relu(F.max_pool2d(self.conv1(x), 2))
+    x = F.relu(F.max_pool2d(self.conv2_drop(self.conv2(x)), 2))
+    x = x.view(-1, self.lin_size)
+    return x
 
-\subsection{How do pre-training samples per class relate to finetune accuracy? Does this change with augmentations?}
-\todo[inline]{Your prediction for small $s$ and for large $s$, with and without augmentation.}
+def generalize(self, x):
+    x = self.apply_convs(x)
+    x = self.generalizer(x)
+    return F.log_softmax(x, dim=-1)
 
-%-----------------------------------------------------------
-\section{Implementation}
+def forward(self, x):
+    x = self.apply_convs(x)
+    x = self.pretrainer(x)
+    return F.log_softmax(x, dim=-1)
+\end{lstlisting}
 
-\subsection{Network}
-\todo[inline]{Describe the feature extractor and the two heads. Include the shape after each layer and the formula for each kind of layer (convolution, max-pool, ReLU, linear, log-softmax). State where each formula comes from (lecture or book).}
+\subsubsection*{The augmentations}
+Collage takes the top-right and bottom-left corners from one image and the other two corners from the other image, so it's always half and half. Mixup just puts the two images on top of each other, where there is some variable to decide how much of each image.
+\begin{lstlisting}[language=Python]
+# collage
+half = im_size // 2
+result = np.array(batch_j, copy=True)
+x_i = np.asarray(batch_i)
+result[:, :half, half:] = x_i[:, :half, half:]
+result[:, half:, :half] = x_i[:, half:, :half]
+interpolation = 0.5
 
-\begin{table}[H]
-\centering
-\begin{tabular}{@{}llll@{}}
-\toprule
-\textbf{Layer} & \textbf{Operation} & \textbf{Output shape} & \textbf{Parameters} \\
-\midrule
-Input & & $1 \times 28 \times 28$ & -- \\
-\textcolor{red}{fill in one row per layer} & & & \\
-\bottomrule
-\end{tabular}
-\caption{Layers of the network.}
-\label{tab:network}
-\end{table}
+# mixup
+result = interpolation * np.asarray(batch_i) + (1 - interpolation) * np.asarray(batch_j)
+\end{lstlisting}
 
-\subsection{Augmentations}
-\todo[inline]{Describe collage and mixup with a formula each, and include the augmentation figure (\cref{fig:augmentations}). Mixup: $\tilde{x} = \alpha x_i + (1-\alpha) x_j$ with $\alpha \sim \mathrm{Beta}(0.3, 0.3)$. Collage: which quadrants come from which image, and why $\alpha = 0.5$.}
+\subsubsection*{The loss}
+We had to make our own cross-entropy (bruh), since PyTorch only works when the label is one class, and with the augmentations our labels are two classes.
+\begin{lstlisting}[language=Python]
+log_likelihoods = torch.sum(target * pred, dim=-1)
+mean_log_likelihoods = -torch.mean(log_likelihoods)
+\end{lstlisting}
 
-\begin{figure}[H]
-\centering
-\begin{subfigure}{0.32\textwidth}\centering\plot{\linewidth}{aug_none.png}\caption{No augmentation}\end{subfigure}
-\begin{subfigure}{0.32\textwidth}\centering\plot{\linewidth}{aug_collage.png}\caption{Collage}\end{subfigure}
-\begin{subfigure}{0.32\textwidth}\centering\plot{\linewidth}{aug_mixup.png}\caption{Mixup}\end{subfigure}
-\caption{Examples of the augmentations on MNIST.}
-\label{fig:augmentations}
-\end{figure}
-
-\subsection{Cross-entropy loss}
-\todo[inline]{Write the loss for soft targets and explain why PyTorch's built-in loss cannot be used here. Note that the network outputs $\ln p$ (log-softmax), so the loss only needs a weighted sum. You can refer back to the softmax and cross-entropy derivation from Handin 2.}
-
-\todo[inline]{Optional: include short code excerpts with \texttt{\textbackslash begin\{lstlisting\}} for the parts you wrote.}
-
-%-----------------------------------------------------------
-\section{Experimental setup}
-\todo[inline]{Fill in the numbers you actually used. Mention that every point is a single run, so the results are noisy.}
-
-\begin{table}[H]
-\centering
-\begin{tabular}{@{}ll@{}}
-\toprule
-\textbf{Setting} & \textbf{Value} \\
-\midrule
-Pre-training batches & \textcolor{red}{?} \\
-Finetuning batches & \textcolor{red}{?} \\
-Batch size & 8 \\
-Optimizer & SGD, learning rate 0.01 \\
-Pre-training samples per class $s$ & 1, 2, 4, 8, 16, 32, 64 \\
-Finetuning samples per class & 256 \\
-Runs per configuration & 1 \\
-\bottomrule
-\end{tabular}
-\caption{Settings used for all experiments.}
-\label{tab:setup}
-\end{table}
-
-\todo[inline]{Mention the training-accuracy issue in \texttt{train\_step} (the predictions are compared with themselves) and whether you fixed it. Test accuracies are not affected.}
-
-%-----------------------------------------------------------
-\section{Results}
-\todo[inline]{One or two sentences per plot on what you see. Keep the interpretation for the discussion.}
+\clearpage
+\section*{Goofy ah Machines - Experimenting}
+We ran \texttt{main.py} for all four combinations of pretraining and finetuning on the datasets, with the default settings (5000 batches of pretraining and 1000 batches of finetuning) which in hindsight was maybe too much since it took a long time each time we ran it.
 
 \begin{figure}[H]
-\centering
-\begin{subfigure}{0.48\textwidth}\centering\plot{\linewidth}{results_mnist_mnist.png}\caption{Pretrain MNIST, finetune MNIST}\label{fig:mm}\end{subfigure}\hfill
-\begin{subfigure}{0.48\textwidth}\centering\plot{\linewidth}{results_mnist_emnist.png}\caption{Pretrain MNIST, finetune EMNIST}\label{fig:me}\end{subfigure}\\[6pt]
-\begin{subfigure}{0.48\textwidth}\centering\plot{\linewidth}{results_emnist_mnist.png}\caption{Pretrain EMNIST, finetune MNIST}\label{fig:em}\end{subfigure}\hfill
-\begin{subfigure}{0.48\textwidth}\centering\plot{\linewidth}{results_emnist_emnist.png}\caption{Pretrain EMNIST, finetune EMNIST}\label{fig:ee}\end{subfigure}
-\caption{Finetune test accuracy against pre-training samples per class for each augmentation.}
-\label{fig:results}
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{aug_no_aug.png}
+        \caption{No augmentation.}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{aug_collage.png}
+        \caption{Collage.}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{aug_mixup.png}
+        \caption{Mixup.}
+    \end{subfigure}
+    \caption{What the augmentations look like (top: original, bottom: augmented).}
+    \label{fig:augmentations}
 \end{figure}
 
-%-----------------------------------------------------------
-\section{Discussion}
-\todo[inline]{At least one page in total. Support each claim with a specific plot (use \texttt{\textbackslash cref}).}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{results_mnist_mnist.png}
+        \caption{Pretrain MNIST, finetune MNIST.}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{results_mnist_emnist.png}
+        \caption{Pretrain MNIST, finetune EMNIST.}
+    \end{subfigure}\\[4pt]
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{results_emnist_mnist.png}
+        \caption{Pretrain EMNIST, finetune MNIST.}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{results_emnist_emnist.png}
+        \caption{Pretrain EMNIST, finetune EMNIST.}
+    \end{subfigure}
+    \caption{Finetune accuracy for different numbers of pretraining samples per class. Careful, the y-axis is not the same in all four plots.}
+    \label{fig:results}
+\end{figure}
 
-\subsection{Samples per class}
-\todo[inline]{How does accuracy change as $s$ grows? Where does it level off? Is the effect different with augmentations? Possible link: with very few samples the feature extractor overfits, and augmentation works as regularization (Learning from Data, Ch.~4).}
+\subsubsection*{How does the number of samples per class affect training performance? Does this get affected by the augmentations?}
+More samples per class gives a better accuracy in all four plots. Without augmentation the difference is big, for example MNIST to MNIST goes from about 75\% with 1 sample per class to about 94.5\% with 64. With very few images the network kind of just learns those exact images (overfitting), so the features aren't that useful afterwards.
+\\\\
+The augmentations help a lot when there are few samples. With 1 sample per class and MNIST pretraining, both augmentations give around 14--16 percentage points more than no augmentation. But the more samples we have, the smaller the difference gets, and at 64 samples no augmentation is just as good or better in three of the four plots. So the augmentations mostly help when there isn't much data, which is what we guessed.
 
-\subsection{Collage versus mixup}
-\todo[inline]{Which augmentation is better, and does it depend on $s$ or on the dataset pair? Why? Think about how realistic each augmented image is, the label noise it adds, and the trade-off: augmented data is not drawn from the true distribution (sampling bias, Ch.~5), but it can reduce variance.}
+\subsubsection*{Which augmentation performs better? Why?}
+It depends on the number of samples. With very few samples (1--4) collage is usually the best, but from around 8 samples and up mixup is usually better. Collage also stops improving on EMNIST to EMNIST and ends at around 71\%, which is lower than both of the others.
+\\\\
+We think it's because collage always cuts the images in half, so every image the network sees is a weird mix of two characters. When there is very little data that helps, since the network can't just memorise the few images it has. But when there's more data, the network never gets to see a normal, whole letter, which hurts, especially for letters where small details matter. Mixup on the other hand mostly gives images that look almost like one of the originals (you can see this in the figure above), so it changes the data less. It helps a bit less at the start, but it keeps improving when there's more data.
 
-\subsection{Same dataset versus different datasets}
-\todo[inline]{Compare \cref{fig:mm,fig:ee} with \cref{fig:me,fig:em}. Do digit features transfer to letters, and the other way around? Is one direction better? Why might EMNIST features (27 classes, more shapes) transfer better or worse?}
+\subsubsection*{Does finetuning and pre-training on the same dataset obtain better performance than pre-training on one dataset and finetuning on another? Why?}
+For EMNIST yes: pretraining on EMNIST gives about 77\% at 64 samples, while pretraining on MNIST only gives about 68\%. For MNIST it doesn't really matter, both end up around 94--95\%, and with few samples pretraining on EMNIST is even better.
+\\\\
+So letters work fine for learning digits, but digits are worse for learning letters. To tell 26 letters apart, the network has to learn a lot of different shapes, and those shapes are also enough to describe the 10 digits. But the digits don't need as many shapes, so some of what makes letters different is just never learned, and since the feature extractor is frozen during finetuning, the generalizer can't fix that. Also, EMNIST has 26 classes, so with the same number of samples per class it simply gets more images to pretrain on.
 
-\subsection{Comparison with our predictions}
-\todo[inline]{Go through each prediction: what held, what did not, and what surprised you.}
+\subsubsection*{Did our predictions hold?}
+Mostly. The augmentations did help, and more samples did mean better accuracy, and the augmentations matter less when there are more samples, just like we thought. But we guessed mixup would be the best, and that was only true for the bigger datasets, since collage was better when there were very few samples.
 
-%-----------------------------------------------------------
-\section{AI usage}
-\todo[inline]{Describe what AI was used for (understanding, debugging, writing) and what you wrote yourselves.}
-
-%-----------------------------------------------------------
-\begin{thebibliography}{9}
-\bibitem{lfd} Y.~S. Abu-Mostafa, M.~Magdon-Ismail and H.-T. Lin, \emph{Learning from Data: A Short Course}, AMLBook, 2012.
-\bibitem{mixup} H.~Zhang, M.~Cisse, Y.~N. Dauphin and D.~Lopez-Paz, ``mixup: Beyond Empirical Risk Minimization'', \emph{ICLR}, 2018. \url{https://arxiv.org/abs/1710.09412}
-\bibitem{notes} Machine Learning lecture notes, Aarhus University, 2026 (lectures 04, 05, 08, 14--16).
-\end{thebibliography}
+\section*{AI usage}
+We used AI (Claude) to help us understand how the network is built, especially the difference between the pretraining and the finetuning, and to help with the code, running the experiments and writing parts of the report, which we then went through ourselves.
 
 \end{document}
